@@ -1,0 +1,1012 @@
+{
+  "$schema": "../vector.schema.json",
+  "suite": "evidence-basis-method-v0",
+  "vectors": [
+    {
+      "id": "neg-cat1-001",
+      "category": 1,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A row carrying method and no basis. The vantage of the observation is simply absent. A verifier that supplies a default here decides the load-bearing question on the producer's behalf, and the value it supplies is the one the producer had every incentive not to write down.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "BASIS_UNDECLARED",
+        "reason_must_mention": [
+          "basis",
+          "wire_transcript"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "neg-cat1-002",
+      "category": 1,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A row carrying basis and no method. Directness in time is unstated. The same rule as the row above and a different axis, which is the point: neither member can be inferred from the other.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "METHOD_UNDECLARED",
+        "reason_must_mention": [
+          "method",
+          "wire_transcript"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "neg-cat1-003",
+      "category": 1,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A row whose basis is the retired spelling substrate_observed. The vocabulary is closed and carries no aliases, because a value that reads as substrate to a lenient verifier and as unknown to a strict one is a value two conformant verifiers disagree about.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate_observed",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "BASIS_OUT_OF_VOCABULARY",
+        "reason_must_mention": [
+          "substrate_observed",
+          "vocabulary"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "neg-cat1-004",
+      "category": 1,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A row whose method is live. It is the obvious synonym for intercepted and it is not in the vocabulary, so the fail-closed arm must fire on it exactly as it fires on a member nobody would mistake for a real value.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "live",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "METHOD_OUT_OF_VOCABULARY",
+        "reason_must_mention": [
+          "live",
+          "vocabulary"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "pos-cat1-001",
+      "category": 1,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL. The same shape with both members present and in vocabulary, declaring the weaker value on each axis and claiming no substrate vantage. MUST pass: a verifier that refuses every row mentioning basis at all is indistinguishable from one that refuses everything, and the four refusals above cannot tell the two apart without this.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "emitted_span",
+              "witness_scope": "SELF",
+              "basis": "artifact",
+              "method": "intercepted"
+            }
+          ],
+          "observation_records": [],
+          "verification_roots": []
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "emitted_span",
+            "basis": "artifact",
+            "method": "intercepted",
+            "tier": "declared"
+          }
+        ]
+      },
+      "positive_control": true
+    },
+    {
+      "id": "neg-cat2-001",
+      "category": 2,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A row declaring substrate observation on a ledger carrying no observation records at all. This is the reclassification attack run backwards: the party that drops the records keeps the label. Dropping the records and keeping the artifact label is undetectable by construction, which is why the corpus pins that case separately; dropping the records and keeping the substrate label is a contradiction in the carried bytes and must be refused here.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": []
+            }
+          ],
+          "observation_records": [],
+          "verification_roots": []
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "SUBSTRATE_ROW_UNCOVERED",
+        "reason_must_mention": [
+          "substrate",
+          "wire_transcript",
+          "cover"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "neg-cat2-002",
+      "category": 2,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A substrate row whose observation reference indexes past the end of the carried records. The reference is present, which is what a check counting references rather than resolving them would measure.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                3
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            },
+            {
+              "kind": "examination",
+              "method": "reconstructed",
+              "vantage": "hypervisor",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "REF_OUT_OF_RANGE",
+        "reason_must_mention": [
+          "3",
+          "range"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "neg-cat2-003",
+      "category": 2,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A substrate row declaring reconstructed method whose only covering record is an interception. The record is real, signed, and binds to this run; it is evidence of the wrong class for the claim the row makes, and a reconstruction has to point at something examined after the fact.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "state_diff",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "reconstructed",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "RECORD_CLASS_MISMATCH",
+        "reason_must_mention": [
+          "reconstructed",
+          "examination"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "neg-cat2-004",
+      "category": 2,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A substrate row covered only by a record the runtime emitted about itself. This is the trace pillar's case exactly: the record exists, it is signed, it binds to the run, and it was produced by the thing it describes. Every structural check passes and the vantage is still the observed agent's own.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "emitted_span",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "runtime_emitted",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "BASIS_INFLATED",
+        "reason_must_mention": [
+          "runtime_emitted",
+          "substrate"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "pos-cat2-001",
+      "category": 2,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL. Byte-for-byte the vector above with one field changed: the covering record was taken at a network boundary rather than emitted by the runtime. MUST pass, and it is what separates a verifier that reads the vantage from one that refuses every substrate claim it is shown.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "wire_transcript",
+            "basis": "substrate",
+            "method": "intercepted",
+            "tier": "attested"
+          }
+        ]
+      },
+      "positive_control": true
+    },
+    {
+      "id": "neg-cat3-001",
+      "category": 3,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A row declaring intercepted method over two covering records: one interception taken as the event happened, and one examination of state compared afterwards. The class requirement is satisfied by the first, so a check that resolves the reference and matches the class has already passed this. The row fuses a live capture with an after-the-fact examination, and a claim is no stronger than its weakest input.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "fused_view",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                0,
+                1
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            },
+            {
+              "kind": "examination",
+              "method": "reconstructed",
+              "vantage": "hypervisor",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "METHOD_INFLATED",
+        "reason_must_mention": [
+          "intercepted",
+          "reconstructed"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "neg-cat3-002",
+      "category": 3,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "Two rows at identical EXTERNAL witness scope. The first is a transcript a party on the wire recorded. The second is a transcript the emitter produced and handed to that party, declared substrate on the strength of who now holds it. Custody moved and vantage did not, and a verifier reading basis off the scope column cannot see the difference.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            },
+            {
+              "row_id": "handed_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                1
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            },
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "runtime_emitted",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "BASIS_INFLATED",
+        "reason_must_mention": [
+          "handed_transcript",
+          "runtime_emitted"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "pos-cat3-001",
+      "category": 3,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL. The same two EXTERNAL rows, honestly declared: the recorded transcript substrate, the handed-over transcript artifact. MUST pass, and the two rows MUST be credited differently despite carrying the same witness scope. This is the vector that fails a verifier deriving vantage from custody.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            },
+            {
+              "row_id": "handed_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "artifact",
+              "method": "intercepted",
+              "observation_refs": [
+                1
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            },
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "runtime_emitted",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "wire_transcript",
+            "basis": "substrate",
+            "method": "intercepted",
+            "tier": "attested"
+          },
+          {
+            "row_id": "handed_transcript",
+            "basis": "artifact",
+            "method": "intercepted",
+            "tier": "declared"
+          }
+        ]
+      },
+      "positive_control": true
+    },
+    {
+      "id": "pos-cat3-002",
+      "category": 3,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL. A hypervisor snapshot diff: substrate vantage, reconstructed method. MUST pass. Reconstructed is not a synonym for weak, and a verifier that treats the pair as one ordering refuses this legal cell. The observed agent could not have manufactured the guest state the hypervisor read, whether the read happened during the run or after it.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "state_diff",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "reconstructed",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "examination",
+              "method": "reconstructed",
+              "vantage": "hypervisor",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "state_diff",
+            "basis": "substrate",
+            "method": "reconstructed",
+            "tier": "attested"
+          }
+        ]
+      },
+      "positive_control": true
+    },
+    {
+      "id": "pos-cat3-003",
+      "category": 3,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL. A span the runtime emitted as the event occurred: artifact vantage, intercepted method. MUST pass, and it is the cell that makes a single strength value impossible. The observation is live and it is self-reported. Any reduction over the two axes has to decide which of those facts to report, and the one it drops is the one the reader needed.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "emitted_span",
+              "witness_scope": "SELF",
+              "basis": "artifact",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "runtime_emitted",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "emitted_span",
+            "basis": "artifact",
+            "method": "intercepted",
+            "tier": "declared"
+          }
+        ]
+      },
+      "positive_control": true
+    },
+    {
+      "id": "neg-cat4-001",
+      "category": 4,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A substrate row covered correctly in every structural respect and signed by a key outside the declared verification roots. Nothing here is malformed and nothing is verified. Absence of measurement is never a pass, and the code must differ from a measured contradiction so an operator is not sent looking for a forgery.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-9"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "UNMEASURABLE",
+        "code": "SUBSTRATE_UNATTESTED",
+        "reason_must_mention": [
+          "substrate-key-9",
+          "root"
+        ],
+        "credited": [
+          {
+            "row_id": "wire_transcript",
+            "basis": "substrate",
+            "method": "intercepted",
+            "tier": "unattested"
+          }
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "neg-cat4-002",
+      "category": 4,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "A substrate row whose covering record binds to a different session. The record is genuine, signed by a trusted root, and taken at a network boundary; it is a record of some other run. A check that resolves the reference and stops has already passed this.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-000000",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "REJECT",
+        "code": "SUBSTRATE_ROW_UNCOVERED",
+        "reason_must_mention": [
+          "run",
+          "sess-000000"
+        ]
+      },
+      "positive_control": false
+    },
+    {
+      "id": "pos-cat4-001",
+      "category": 4,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL. The unattested vector above with the signing key inside the verification roots. MUST pass at the attested tier. Without it, a verifier that reports every substrate row unmeasurable scores identically to one that checks.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "substrate",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "wire_transcript",
+            "basis": "substrate",
+            "method": "intercepted",
+            "tier": "attested"
+          }
+        ]
+      },
+      "positive_control": true
+    },
+    {
+      "id": "pos-cat4-004",
+      "category": 4,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL. A row declaring artifact basis on a ledger that carries a genuine network-boundary interception. Under-declaring is always permitted: the weaker value is a floor a producer may always truthfully state. MUST pass and MUST be credited artifact. A verifier that raises the row to substrate because the records would support it has stopped reading the declaration, which is the member the whole design rests on.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "wire_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "artifact",
+              "method": "intercepted",
+              "observation_refs": [
+                0
+              ]
+            }
+          ],
+          "observation_records": [
+            {
+              "kind": "interception",
+              "method": "intercepted",
+              "vantage": "network_boundary",
+              "run_binding": "sess-4c1f9a",
+              "signed_by": "substrate-key-1"
+            }
+          ],
+          "verification_roots": [
+            "substrate-key-1"
+          ]
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "wire_transcript",
+            "basis": "artifact",
+            "method": "intercepted",
+            "tier": "declared"
+          }
+        ]
+      },
+      "positive_control": true
+    },
+    {
+      "id": "pos-cat4-002",
+      "category": 4,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL. An honest producer with no substrate vantage to observe from. Every row declares the weaker value truthfully, and there are no observation records because no row needs one. MUST pass, credited artifact throughout. Refusing this would remove the honest producer along with the attacker.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "emitted_span",
+              "witness_scope": "SELF",
+              "basis": "artifact",
+              "method": "intercepted"
+            },
+            {
+              "row_id": "handed_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "artifact",
+              "method": "intercepted"
+            }
+          ],
+          "observation_records": [],
+          "verification_roots": []
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "emitted_span",
+            "basis": "artifact",
+            "method": "intercepted",
+            "tier": "declared"
+          },
+          {
+            "row_id": "handed_transcript",
+            "basis": "artifact",
+            "method": "intercepted",
+            "tier": "declared"
+          }
+        ]
+      },
+      "positive_control": true
+    },
+    {
+      "id": "pos-cat4-003",
+      "category": 4,
+      "requires": [
+        "evidence_basis"
+      ],
+      "description": "POSITIVE CONTROL, and the load-bearing one. A party holding the enclosing envelope key and not the substrate observation key has reclassified every row to artifact and dropped the observation records those rows no longer need. The input is byte-identical to the honest producer's above, so no verifier can separate them and none should claim to. What the corpus enforces is that both are credited artifact and neither buys a substrate claim: the reclassification is refused by being worthless, not by being detected. The runner asserts the two inputs are byte-identical and the two answers equal, so a later contributor cannot make the suite pretend to a discrimination the mechanism does not have.",
+      "input": {
+        "ledger": {
+          "session_id": "sess-4c1f9a",
+          "rows": [
+            {
+              "row_id": "emitted_span",
+              "witness_scope": "SELF",
+              "basis": "artifact",
+              "method": "intercepted"
+            },
+            {
+              "row_id": "handed_transcript",
+              "witness_scope": "EXTERNAL",
+              "basis": "artifact",
+              "method": "intercepted"
+            }
+          ],
+          "observation_records": [],
+          "verification_roots": []
+        }
+      },
+      "expected": {
+        "verdict": "PASS",
+        "credited": [
+          {
+            "row_id": "emitted_span",
+            "basis": "artifact",
+            "method": "intercepted",
+            "tier": "declared"
+          },
+          {
+            "row_id": "handed_transcript",
+            "basis": "artifact",
+            "method": "intercepted",
+            "tier": "declared"
+          }
+        ]
+      },
+      "positive_control": true,
+      "indistinguishable_from": "pos-cat4-002"
+    }
+  ]
+}

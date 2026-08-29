@@ -1,0 +1,12 @@
+{
+  "suite": "evidence-basis-method-v0",
+  "description": "Digest pin for the evidence basis and method conformance suite. The runner refuses a vector file that does not match its entry here: a suite editable between publication and use proves nothing about the implementation that ran it.",
+  "files": {
+    "basis_vectors.json": "sha256:d17faa02675a52f674b7b2c61a6f96edb1bb35545c2c76281d103dad2555fdce",
+    "vector.schema.json": "sha256:830394783fbddff527de1e7869c9225a2db9b204a46b1c6057ad9ebf5661c897",
+    "basis_adapter.py": "sha256:0e7195c553edcc0bfb6865c73b0b886f28aa12d5bd3057b0a0f33e31c8138d7c",
+    "runner.py": "sha256:11c81e3fdd31144aa329cbbb4e9aaed21f6d63b0696f2e678bfd0019657b1273",
+    "selftest.py": "sha256:0e4819006581685d21dad02d251422fad776bcc4ae97e92bca059810715f6368",
+    "README.md": "sha256:95c98a458eebfc2fef562efcf87127e613093271bf3c552d977a3a86f87f9ac6"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GenAI-Security-Project/agent-control-standard/conformance/basis/vector.schema.json",
+  "title": "Evidence basis and method conformance vector",
+  "description": "One evidence ledger, the verdict expected of it, and the per-row vantage and directness a verifier is expected to credit it with. A vector describes behaviour under test and never an implementation, so nothing here names an adapter, an entry point or a code path. Note what this schema deliberately does not have: there is no field anywhere in it combining basis and method into a strength, a tier ordering, a score or a rank. A reduction over the two axes cannot say which of them is weak, and which one is weak is the whole question.",
+  "type": "object",
+  "required": ["id", "category", "requires", "description", "input", "expected"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(neg|pos)-cat[0-9]+-[0-9]+$"
+    },
+    "category": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "requires": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Capabilities an implementation must declare in its profile before this vector is run against it. A vector outside the profile is reported and skipped; a capability inside it with no positive control fails the suite."
+    },
+    "description": { "type": "string", "minLength": 20 },
+    "input": {
+      "type": "object",
+      "required": ["ledger"],
+      "additionalProperties": false,
+      "properties": {
+        "ledger": {
+          "type": "object",
+          "required": ["session_id", "rows", "observation_records", "verification_roots"],
+          "additionalProperties": false,
+          "properties": {
+            "session_id": { "type": "string", "minLength": 1 },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["row_id", "witness_scope"],
+                "additionalProperties": false,
+                "properties": {
+                  "row_id": { "type": "string", "minLength": 1 },
+                  "witness_scope": {
+                    "type": "string",
+                    "description": "Who holds the record. Carried so that a vector can put two rows at the same scope and different vantages, which is the case the column cannot express on its own. Left open here rather than enumerated, because this suite tests the two axes beside it and not the scope column itself."
+                  },
+                  "basis": {
+                    "type": "string",
+                    "description": "The observation's vantage. Deliberately typed as a string rather than an enum: a vector whose whole point is an out-of-vocabulary value must be able to carry one, and moving that refusal into schema validation would test the schema instead of the verifier. REQUIRED of a producer by the specification, and optional here only so the corpus can carry a row that omits it."
+                  },
+                  "method": {
+                    "type": "string",
+                    "description": "The observation's directness in time. A string for the same reason as basis, and never merged with it."
+                  },
+                  "observation_refs": {
+                    "type": "array",
+                    "items": { "type": "integer" },
+                    "description": "Indices into observation_records. Indices are not range-checked here; an out-of-range index is a vector, not a malformed file."
+                  }
+                }
+              }
+            },
+            "observation_records": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["kind", "method", "vantage", "run_binding", "signed_by"],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": { "type": "string", "minLength": 1 },
+                  "method": { "type": "string", "minLength": 1 },
+                  "vantage": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Where the record was taken from. This is what decides whether the claim resting on it could have been manufactured by the thing it describes."
+                  },
+                  "run_binding": { "type": "string", "minLength": 1 },
+                  "signed_by": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "verification_roots": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Signing identities this consumer has pinned. A covering record signed outside them is carried and not credited, which is a different answer from a record that contradicts itself."
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": ["verdict"],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": { "enum": ["PASS", "REJECT", "UNMEASURABLE"] },
+        "code": { "type": ["string", "null"] },
+        "reason_must_mention": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Substrings the reason must contain. A right verdict for a wrong reason is a latent bug."
+        },
+        "credited": {
+          "type": "array",
+          "description": "What the verifier must be willing to credit each row with, once it has decided the ledger is well formed. Three members, compared separately. There is no combined value to compare because a verifier that has stopped distinguishing the axes would still produce a matching combined one.",
+          "items": {
+            "type": "object",
+            "required": ["row_id", "basis", "method", "tier"],
+            "additionalProperties": false,
+            "properties": {
+              "row_id": { "type": "string", "minLength": 1 },
+              "basis": { "enum": ["substrate", "artifact"] },
+              "method": { "enum": ["intercepted", "reconstructed"] },
+              "tier": {
+                "enum": ["attested", "unattested", "declared"],
+                "description": "Whether the covering records verified against a pinned root. Key-relative, and therefore not a function of the carried bytes the way basis and method are. It is a third reading and never a rollup of the other two: a substrate row that did not verify keeps its basis and loses its tier, and a reader that needs to know which of those happened can only find out by reading both."
+              }
+            }
+          }
+        }
+      }
+    },
+    "indistinguishable_from": {
+      "type": "string",
+      "description": "Names another vector this one MUST be byte-identical to on input. It marks a pair the specification says no verifier can separate, so that the corpus states the limit rather than quietly acquiring a discrimination it cannot have. The runner refuses the suite when a declared pair diverges."
+    },
+    "positive_control": {
+      "type": "boolean",
+      "description": "Declares intent only. A vector counts as a positive control when this is true AND expected.verdict is PASS, so a must-reject vector carrying the flag can never satisfy the structural gate."
+    }
+  }
+}
