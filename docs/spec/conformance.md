@@ -31,6 +31,19 @@ What "ACS-Core conformant" guarantees: the channel is authenticated and the Obse
 
 Who verifies a conformance claim: nobody, in v0.1.0. `profiles_supported` and `profiles_accepted` are self-declaration on the wire. This release ships no conformance test suite, no registry of conformant implementations, and no steward body to arbitrate a disputed claim. A deployment that advertises "ACS-Core conformant" is asserting that about itself, and a buyer who procures on that basis is trusting the implementer rather than a third party. Test the deployment against the requirements above the way you would check any other vendor claim. A conformance suite and the governance to operate it are tracked in [issue #19](https://github.com/GenAI-Security-Project/agent-control-standard/issues/19) and scoped to a later release.
 
+## External conformance corpora
+
+No corpus published anywhere establishes that an implementation enforces anything, and the paragraph above already states that v0.1.0 ships none of its own. A maintainer premortem in [issue #53](https://github.com/GenAI-Security-Project/agent-control-standard/issues/53) measured why the weaker version of that claim also fails: an adapter whose first statement discarded its input scored 19 of 19 against a published suite and exited 0, because each vector's identifier encoded its verdict class. A published suite is a self-certification aid. Read any corpus, this one included, as a way to find your own defects before a buyer does.
+
+One external suite is available to run against now. [agent-evidence-vectors](https://github.com/astrogilda/agent-evidence-vectors) carries eight corpora and 461 vectors at v0.10.1. It is not an ACS suite and it tests no ACS requirement. What it exercises is the evidence basis and method vocabulary that [issue #33](https://github.com/GenAI-Security-Project/agent-control-standard/issues/33) uses for its witness-scope and verification-basis columns, which is the part of a conformance claim that says whether a row rests on an observation of the run or on a record the run emitted about itself. Build the checker once and point it at any corpus directory:
+
+```
+go build -o aee-verify ./cmd/aee-verify
+./aee-verify vectors
+```
+
+[A design for held-out conformance](https://github.com/astrogilda/agent-evidence-vectors/blob/main/docs/HELD-OUT-CONFORMANCE.md) answers the contradiction issue #53 states, that only a held-out corpus separates enforcement from a lookup table while holding vectors back conflicts with publishing them. It proposes content-addressed vector identifiers with a published leakage measurement, a small sealed slice generated from a public generator and a withheld seed, and an attested-adapter run record. It is a proposal, none of it is built, and it is offered for argument rather than adoption.
+
 ## ACS-Trace
 
 Adds deterministic Trace event emission per [Trace Events](./trace/events.md). A deployment claiming ACS-Trace MUST:

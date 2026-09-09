@@ -11,6 +11,7 @@ If you've contributed and aren't listed here, open a PR. We'd rather over-credit
 - **Bar Kaduri** ([@bar-capsule](https://github.com/bar-capsule))
 - **Eva Benn** ([@evabenn](https://github.com/evabenn))
 - **Fred Wilmot** ([@fewdisc](https://github.com/fewdisc))
+- **Sankalp Gilda** ([@astrogilda](https://github.com/astrogilda))
 - **Stefano Amorelli** ([@stefanoamorelli](https://github.com/stefanoamorelli))
 
 ## How attribution works here
